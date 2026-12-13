@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: Reagent Run Forever
+## Notes: Tops up your class reagents at vendors, warns you when one runs low, and with Polestar routes you to the nearest vendor that sells it.
+## Version: @project-version@
+## Author: Havokzz
+## X-License: All Rights Reserved
+## IconTexture: Interface\AddOns\ReagentRunForever\Media\logo
+## OptionalDeps: Polestar
+## SavedVariablesPerCharacter: ReagentRunForeverCharDB
+## Category: Inventory
+## AddonCompartmentFunc: ReagentRunForever_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: ReagentRunForever_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: ReagentRunForever_OnAddonCompartmentLeave
+
+Reagents.lua
+Core.lua
+Restock.lua
+Warning.lua
+Route.lua
+Options.lua
