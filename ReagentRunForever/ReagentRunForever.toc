@@ -4,6 +4,7 @@
 ## Version: @project-version@
 ## Author: Havokzz
 ## X-License: All Rights Reserved
+## X-Curse-Project-ID: 1873356
 ## IconTexture: Interface\AddOns\ReagentRunForever\Media\logo
 ## OptionalDeps: Polestar
 ## SavedVariablesPerCharacter: ReagentRunForeverCharDB
