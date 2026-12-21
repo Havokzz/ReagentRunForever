@@ -15,6 +15,7 @@
 
 Reagents.lua
 Core.lua
+Legacy.lua
 Restock.lua
 Warning.lua
 Route.lua

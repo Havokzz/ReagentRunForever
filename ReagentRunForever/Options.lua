@@ -217,7 +217,7 @@ local shown = {} -- the reagents in the table now
 
 local empty = Text(panel, "GameFontDisable")
 empty:SetPoint("TOPLEFT", 24, listTop - 6)
-empty:SetText("This character knows no spell that uses a vendor reagent yet.")
+empty:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
 
 local function Setting(r)
   R.db.reagents[r.item] = R.db.reagents[r.item] or {}
@@ -321,7 +321,7 @@ end
 local function RefreshRows()
   wipe(shown)
   for _, r in ipairs(R.reagents) do
-    if R.Usable(r) then shown[#shown + 1] = r end
+    if R.Usable(r) and not R.reagentEconomy then shown[#shown + 1] = r end
   end
   for i, r in ipairs(shown) do
     local row = rows[i] or MakeRow(i)
@@ -338,6 +338,8 @@ local function RefreshRows()
     row:Show()
   end
   for i = #shown + 1, #rows do rows[i]:Hide() end
+  empty:SetText(R.reagentEconomy and "|cff66dd66Reagent Economy is active:|r your class spells need no vendor reagents, so nothing is bought, tracked or warned about. Your settings come back if the talent is removed."
+    or "This character knows no spell that uses a vendor reagent yet.")
   empty:SetShown(#shown == 0)
   RefreshCounts()
 end
@@ -360,7 +362,7 @@ function canvas.Refresh()
   R.UpdateTracked()
   for _, refresh in ipairs(refreshers) do refresh() end
   RefreshRows()
-  local bottom = listTop - math.max(#shown, 1) * ROW - 12
+  local bottom = listTop - math.max(#shown, R.reagentEconomy and 2 or 1) * ROW - 12 -- the notice wraps to two lines
   reset:ClearAllPoints()
   reset:SetPoint("TOPLEFT", 24, bottom)
   panel:SetHeight(-bottom + 40)

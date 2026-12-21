@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Reagent Economy: with this legacy talent active, nothing is bought, tracked or warned about, since your class spells no longer need vendor reagents. Your settings come back if you remove the talent.
+- `/rrf talent` shows whether Reagent Economy is detected.
+
 ## 1.0.0
 
 - First release.

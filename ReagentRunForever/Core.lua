@@ -67,6 +67,11 @@ R.Usable = KnowsAny
 -- player switched off is left out; one they switched on is kept even when a higher rank replaced it.
 function R.UpdateTracked()
   local tracked = {}
+  -- Reagent Economy (Legacy.lua): no class spell needs a vendor reagent, so there's nothing to track.
+  if R.reagentEconomy then
+    R.tracked = tracked
+    return
+  end
   for _, r in ipairs(R.reagents) do
     local s = R.db.reagents[r.item]
     local usable = KnowsAny(r)
@@ -89,7 +94,13 @@ end
 
 -- Slash command -------------------------------------------------------------------------------------
 
+R.ECONOMY_TEXT = "Reagent Economy is active: your class spells need no vendor reagents, so nothing is bought or tracked."
+
 local function ListTracked()
+  if R.reagentEconomy then
+    R.Print(R.ECONOMY_TEXT)
+    return
+  end
   if #R.tracked == 0 then
     R.Print("no reagents to track: this character knows no spell that uses a vendor reagent.")
     return
@@ -147,6 +158,7 @@ local HELP = {
   "/rrf floor <gold>  never buy below this much gold (0 = off)",
   "/rrf route  Polestar route to a vendor for the lowest reagent",
   "/rrf check  print every reagent and spell ID as the game names it",
+  "/rrf talent  whether the Reagent Economy legacy talent is seen as active",
 }
 
 local function PrintHelp()
@@ -167,6 +179,8 @@ SlashCmdList.REAGENTRUNFOREVER = function(msg)
     R.Print("type /rrf help for more commands.")
   elseif cmd == "options" or cmd == "config" or cmd == "opt" then
     R.OpenOptions()
+  elseif cmd == "talent" then
+    R.EconomyReport()
   elseif cmd == "list" then
     ListTracked()
   elseif cmd == "check" then
@@ -218,6 +232,7 @@ SlashCmdList.REAGENTRUNFOREVER = function(msg)
       local x = target > 0 and R.Count(r) / target or 1
       if x < 1 and (not ratio or x < ratio) then lowest, ratio = r, x end
     end
+    if R.reagentEconomy then return R.Print(R.ECONOMY_TEXT) end
     if not lowest then return R.Print("every reagent is topped up.") end
     R.Route(lowest)
   else
