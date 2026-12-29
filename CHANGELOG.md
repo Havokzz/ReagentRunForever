@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed: the low reagent warning was lost if you did a /reload or logged out in combat before it popped up.
+
 ## 1.1.0
 
 - Reagent Economy: with this legacy talent active, nothing is bought, tracked or warned about, since your class spells no longer need vendor reagents. Your settings come back if you remove the talent.
