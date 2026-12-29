@@ -227,6 +227,7 @@ local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("BAG_UPDATE_DELAYED")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
+events:RegisterEvent("PLAYER_LOGOUT")
 events:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then
     -- Give the bags and spellbook a moment after logging in.
@@ -236,6 +237,11 @@ events:SetScript("OnEvent", function(_, event)
     end)
   elseif event == "PLAYER_REGEN_ENABLED" then
     if pending then Show() end
+  elseif event == "PLAYER_LOGOUT" then
+    -- a /reload or logout in combat, with the popup still waiting: nobody has seen it, so warn next time
+    if pending then
+      for _, r in ipairs(listed) do R.db.warned[r.item] = nil end
+    end
   else
     R.CheckLow()
   end
